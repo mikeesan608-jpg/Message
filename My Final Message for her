@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Marchela 🌹</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e9d9c8, #fff8ef, #e7d5c4);
+    font-family: Georgia, serif;
+    color: #654b43;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.small-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a77b70;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 29px;
+    line-height: 1.4;
+    font-weight: normal;
+    font-style: italic;
+    color: #794b48;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #9c7e72;
+    margin-bottom: 55px;
+    letter-spacing: 1px;
+}
+
+.envelope-area {
+    position: relative;
+    width: 280px;
+    height: 185px;
+    perspective: 1000px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 145px;
+    background: #c98f82;
+    border-radius: 5px;
+    box-shadow: 0 15px 30px #79594a35;
+    z-index: 3;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d9a99a;
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    z-index: 5;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #b97972;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 6;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    background: #e0b2a1;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 7;
+}
+
+.seal {
+    position: absolute;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 35px;
+    background: #944e50;
+    border-radius: 50%;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffe5d6;
+    font-size: 19px;
+    transition: opacity .4s;
+}
+
+.rose {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 50px;
+    transform: translateX(-50%) translateY(50px) scale(.4);
+    font-size: 75px;
+    opacity: 0;
+    transition: all 1.3s ease;
+    filter: drop-shadow(0 5px 5px #7e454455);
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open .rose {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-75px) scale(1);
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: .3s;
+}
+
+.main-button {
+    padding: 14px 38px;
+    border-radius: 30px;
+    background: #965d58;
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px #794b4830;
+}
+
+.main-button:hover {
+    background: #794b48;
+}
+
+.hint {
+    font-size: 12px;
+    color: #a58a7e;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* FIRST LETTER */
+
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 370px;
+    background: #fffaf1;
+    padding: 32px 25px;
+    border: 1px solid #ead9c6;
+    box-shadow: 0 15px 40px #72504420;
+    border-radius: 5px;
+    margin-top: 15px;
+    text-align: left;
+    animation: reveal 1s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-date {
+    text-align: right;
+    font-size: 11px;
+    color: #ad8878;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.letter h2 {
+    text-align: center;
+    font-size: 25px;
+    font-style: italic;
+    font-weight: normal;
+    color: #874f50;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #705b50;
+    margin-bottom: 17px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 25px;
+    color: #965d58;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.letter-rose {
+    text-align: center;
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+/* SECOND SURPRISE */
+
+.poem-button {
+    display: block;
+    width: 100%;
+    padding: 15px 12px;
+    margin-top: 25px;
+    border: 1px solid #c99b87;
+    border-radius: 30px;
+    background: #f8eee5;
+    color: #895650;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.poem-button:hover {
+    background: #f0dfd3;
+}
+
+.poem-section {
+    display: none;
+    width: 100%;
+    margin-top: 25px;
+    animation: reveal 1.5s ease forwards;
+}
+
+.poem-section.show {
+    display: block;
+}
+
+.poem-envelope {
+    background: linear-gradient(145deg, #743d42, #a45e60);
+    border-radius: 8px;
+    padding: 30px 20px;
+    color: #fff3e9;
+    box-shadow: 0 12px 30px #743d4230;
+    text-align: center;
+}
+
+.rose-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.poem-envelope h2 {
+    color: #fff0df;
+    font-size: 25px;
+    font-weight: normal;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.poem-envelope p {
+    color: #f5dcd0;
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.poem-open-button {
+    background: #f8e9dc;
+    color: #79484a;
+    border-radius: 25px;
+    padding: 12px 25px;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.poem-paper {
+    display: none;
+    background: #fffaf1;
+    border: 1px solid #ead8c7;
+    padding: 28px 22px;
+    margin-top: 18px;
+    box-shadow: 0 12px 30px #72504418;
+    animation: reveal 1.3s ease;
+}
+
+.poem-paper.show {
+    display: block;
+}
+
+.poem-paper h2 {
+    font-size: 23px;
+    line-height: 1.5;
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+    color: #874f50;
+    margin-bottom: 25px;
+}
+
+.poem-content {
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 2;
+    color: #705b50;
+    text-align: center;
+}
+
+.poem-ending {
+    text-align: center;
+    font-size: 27px;
+    margin-top: 25px;
+}
+
+.poem-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #ad8878;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.replay {
+    display: none;
+    margin-top: 22px;
+    padding: 12px 27px;
+    border: 1px solid #ad8174;
+    border-radius: 25px;
+    background: transparent;
+    color: #895c54;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ad9384;
+}
+
+.container.finished {
+    justify-content: flex-start;
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.container.finished .subtitle {
+    margin-bottom: 25px;
+}
+
+.container.finished .envelope-area {
+    transform: scale(.75);
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.container.finished .letter {
+    display: block;
+}
+
+.container.finished .main-button,
+.container.finished .hint {
+    display: none;
+}
+
+.container.finished .replay {
+    display: block;
+}
+
+/* FALLING FLOWERS */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    opacity: .6;
+    z-index: 20;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 360px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    .letter {
+        padding: 25px 18px;
+    }
+
+    .poem-paper {
+        padding: 25px 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <div class="small-title">
+        A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <h1>
+        To the Girl Who Makes Ordinary Days Feel Special
+    </h1>
+
+    <div class="subtitle">
+        A new year, a little reminder.
+    </div>
+
+    <!-- FIRST ENVELOPE -->
+
+    <div class="envelope-area">
+
+        <div class="rose">🌹</div>
+
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="seal">♥</div>
+        </div>
+
+    </div>
+
+    <button class="main-button" onclick="openLetter()">
+        Read it ♡
+    </button>
+
+    <div class="hint">
+        A letter written with sincerity
+    </div>
+
+    <!-- FIRST LETTER -->
+
+    <div class="letter" id="letter">
+
+        <div class="letter-date">
+            DECEMBER 28, 2026
+        </div>
+
+        <h2>For You, Marchela</h2>
+
+        <p>
+            First of all, Happy New Year!
+            I hope this year welcomes you with beautiful
+            opportunities, peaceful days, and countless
+            reasons to smile.
+        </p>
+
+        <p>
+            I know that sometimes, life can become
+            overwhelming. There may be moments when
+            your thoughts become louder than everything
+            around you, when you find yourself overthinking
+            things that you cannot always control.
+            But I hope you never forget to be gentle
+            with yourself.
+        </p>
+
+        <p>
+            You don't have to figure everything out
+            all at once. Take your time, breathe,
+            and remember that you're doing better
+            than you sometimes give yourself credit for.
+        </p>
+
+        <p>
+            Ever since, I've always admired you.
+            There's something about the way you carry
+            yourself that has always made me appreciate
+            you, even in the simplest moments.
+            And honestly, I am proud of you.
+            Not only for the things you've accomplished,
+            but also for the person you continue
+            to become.
+        </p>
+
+        <p>
+            I genuinely hope this year gives you
+            the happiness, peace, and kindness
+            that you deserve. May you find more
+            reasons to believe in yourself,
+            and may you never lose the beautiful
+            parts of who you are.
+        </p>
+
+        <p>
+            Lastly, thank you for becoming part
+            of my senior high school journey.
+            Among all the memories this chapter
+            has given me, having you as one of
+            the people I've come to know and admire
+            is something I will always be grateful for.
+        </p>
+
+        <p>
+            No expectations, no pressure.
+            I simply wanted to remind you that
+            someone genuinely wishes the best for you.
+        </p>
+
+        <div class="letter-rose">🌹</div>
+
+        <p style="text-align:center; font-style:italic;">
+            May this new chapter be kinder to you.
+        </p>
+
+        <div class="signature">
+            With sincere admiration,<br>
+            Mike
+        </div>
+
+        <!-- SECOND SURPRISE BUTTON -->
+
+        <button class="poem-button" onclick="revealPoem()">
+            There's one more thing for you... ♡
+        </button>
+
+        <!-- SECOND ENVELOPE -->
+
+        <div class="poem-section" id="poemSection">
+
+            <div class="poem-envelope">
+
+                <div class="rose-icon">🌹</div>
+
+                <h2>
+                    A little poem,<br>
+                    written just for you.
+                </h2>
+
+                <p>ANOTHER PIECE OF MY THOUGHTS</p>
+
+                <button class="poem-open-button" onclick="openPoem()">
+                    Read your poem ♡
+                </button>
+
+            </div>
+
+            <!-- COMPLETE POEM -->
+
+            <div class="poem-paper" id="poemPaper">
+
+                <h2>
+                    A Garden the Stars Have Never Seen
+                </h2>
+
+                <div class="poem-content">The moon has mastered the art of distance,
+yet somehow, it still finds a way to illuminate the earth.
+Perhaps that is how certain souls exist—
+never demanding to be seen,
+yet leaving light wherever they pass.
+
+You remind me of a garden
+that never learned the language of mirrors,
+where flowers bloom without knowing their names,
+and beauty grows without the burden of being admired.
+
+There is poetry in your silence,
+a thousand unwritten verses in your simplicity.
+While the world adorns itself in borrowed colors,
+you remain a season of your own—
+untouched by the vanity of spring.
+
+And perhaps the loveliest paradox of all
+is that you seem unaware
+of the very beauty you carry.
+
+For what is a flower,
+if not the earth's quiet rebellion against emptiness?
+What is a star,
+if not darkness learning how to become light?
+
+So, when the weight of your thoughts
+turns your skies into an endless November,
+remember that even the heavens
+have their share of cloudy nights.
+
+You need not bloom every morning.
+You need not be magnificent every day.
+Even gardens are allowed to rest
+without losing their reasons to be beautiful.
+
+And if the universe ever asks me
+what kind of beauty deserves a poem,
+I would speak of something it may have overlooked:
+
+A soul that never asks to be extraordinary,
+yet makes the ordinary feel like art.
+
+Perhaps, Marchela,
+you are not a star waiting to be discovered.
+You are an entire constellation
+that has yet to recognize its own sky.</div>
+
+                <div class="poem-ending">🌹</div>
+
+                <div class="poem-footer">
+                    A little piece of poetry, just for you.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="replay" onclick="replayLetter()">
+        ↻ Read again
+    </button>
+
+    <div class="footer">
+        MADE WITH SINCERITY · 2027
+    </div>
+
+</div>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+const container = document.getElementById("container");
+const letter = document.getElementById("letter");
+
+function openLetter() {
+
+    envelope.classList.add("open");
+
+    createPetals();
+
+    setTimeout(() => {
+
+        container.classList.add("finished");
+
+        setTimeout(() => {
+
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 300);
+
+    }, 1200);
+}
+
+function revealPoem() {
+
+    const section = document.getElementById("poemSection");
+
+    section.classList.add("show");
+
+    createPetals();
+
+    setTimeout(() => {
+
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 300);
+}
+
+function openPoem() {
+
+    const paper = document.getElementById("poemPaper");
+
+    paper.classList.add("show");
+
+    createPetals();
+
+    setTimeout(() => {
+
+        paper.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 300);
+}
+
+function replayLetter() {
+
+    container.classList.remove("finished");
+
+    envelope.classList.remove("open");
+
+    document.getElementById("poemSection")
+        .classList.remove("show");
+
+    document.getElementById("poemPaper")
+        .classList.remove("show");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function createPetals() {
+
+    const symbols = ["🌸", "✿", "❀"];
+
+    for (let i = 0; i < 14; i++) {
+
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+
+        petal.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        petal.style.left = Math.random() * 100 + "vw";
+
+        petal.style.animationDuration =
+            (4 + Math.random() * 4) + "s";
+
+        petal.style.fontSize =
+            (12 + Math.random() * 13) + "px";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => {
+            petal.remove();
+        }, 8500);
+    }
+}
+
+</script>
+
+</body>
+</html>
